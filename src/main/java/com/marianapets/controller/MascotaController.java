@@ -34,6 +34,7 @@ public class MascotaController {
             @RequestParam(required = false) String especie,
             @RequestParam(required = false) String raza,
             @RequestParam(required = false) String edad,
+            @RequestParam(required = false) String unidadEdad,
             @RequestParam(required = false) String propietario,
             Model model) {
 
@@ -50,6 +51,13 @@ public class MascotaController {
 
         try {
             int edadMascota = Integer.parseInt(edad);
+            String unidad = (unidadEdad == null || unidadEdad.isBlank())
+                    ? "años" : unidadEdad.trim().toLowerCase(java.util.Locale.ROOT);
+
+            if (!unidad.equals("años") && !unidad.equals("meses")) {
+                model.addAttribute("mensaje", "Selecciona meses o años para la edad.");
+                return "resultado";
+            }
 
             if (edadMascota < 0) {
                 model.addAttribute("mensaje",
@@ -62,6 +70,7 @@ public class MascotaController {
                     especie.trim(),
                     raza.trim(),
                     edadMascota,
+                    unidad,
                     propietario.trim()
             );
 

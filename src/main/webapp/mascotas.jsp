@@ -88,7 +88,7 @@
                                 <td><c:out value="${mascota.nombre}"/></td>
                                 <td><c:out value="${mascota.especie}"/></td>
                                 <td><c:out value="${mascota.raza}"/></td>
-                                <td><c:out value="${mascota.edad}"/></td>
+                                <td><c:out value="${mascota.edad}"/> <c:out value="${mascota.unidadEdad}"/></td>
                                 <td><c:out value="${mascota.propietario}"/></td>
                             </tr>
                         </c:forEach>

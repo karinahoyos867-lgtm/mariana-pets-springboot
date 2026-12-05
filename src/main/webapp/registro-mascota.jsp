@@ -71,6 +71,12 @@
             <label for="edad">Edad</label>
             <input type="number" id="edad" name="edad" min="0" step="1" required>
 
+            <label for="unidadEdad">Unidad de edad</label>
+            <select id="unidadEdad" name="unidadEdad" required>
+                <option value="meses">Meses</option>
+                <option value="años" selected>Años</option>
+            </select>
+
             <label for="propietario">Nombre del propietario</label>
             <input type="text" id="propietario" name="propietario" required>
 

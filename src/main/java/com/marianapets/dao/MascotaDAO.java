@@ -21,9 +21,16 @@ public class MascotaDAO {
                              int edad, String propietario)
             throws SQLException {
 
+        return registrar(nombre, especie, raza, edad, "años", propietario);
+    }
+
+    public boolean registrar(String nombre, String especie, String raza,
+                             int edad, String unidadEdad, String propietario)
+            throws SQLException {
+
         String sql = "INSERT INTO mascotas "
-                + "(nombre, especie, raza, edad, propietario) "
-                + "VALUES (?, ?, ?, ?, ?)";
+                + "(nombre, especie, raza, edad, unidad_edad, propietario) "
+                + "VALUES (?, ?, ?, ?, ?, ?)";
 
         try (Connection conexion = Conexion.conectar();
              PreparedStatement consulta = conexion.prepareStatement(sql)) {
@@ -32,7 +39,8 @@ public class MascotaDAO {
             consulta.setString(2, especie);
             consulta.setString(3, raza);
             consulta.setInt(4, edad);
-            consulta.setString(5, propietario);
+            consulta.setString(5, unidadEdad);
+            consulta.setString(6, propietario);
 
             return consulta.executeUpdate() > 0;
         }
@@ -41,8 +49,8 @@ public class MascotaDAO {
     public List<Map<String, Object>> listar() throws SQLException {
         List<Map<String, Object>> mascotas = new ArrayList<>();
 
-        String sql = "SELECT id, nombre, especie, raza, edad, propietario "
-                + "FROM mascotas ORDER BY id";
+        String sql = "SELECT id, nombre, especie, raza, edad, unidad_edad, propietario "
+                + "FROM mascotas ORDER BY id DESC";
 
         try (Connection conexion = Conexion.conectar();
              PreparedStatement consulta = conexion.prepareStatement(sql);
@@ -57,7 +65,7 @@ public class MascotaDAO {
     }
 
     public Map<String, Object> buscarPorId(int id) throws SQLException {
-        String sql = "SELECT id, nombre, especie, raza, edad, propietario "
+        String sql = "SELECT id, nombre, especie, raza, edad, unidad_edad, propietario "
                 + "FROM mascotas WHERE id = ?";
 
         try (Connection conexion = Conexion.conectar();
@@ -79,8 +87,16 @@ public class MascotaDAO {
                               String raza, int edad, String propietario)
             throws SQLException {
 
+        return actualizar(id, nombre, especie, raza, edad, "años", propietario);
+    }
+
+    public boolean actualizar(int id, String nombre, String especie,
+                              String raza, int edad, String unidadEdad,
+                              String propietario)
+            throws SQLException {
+
         String sql = "UPDATE mascotas SET nombre = ?, especie = ?, "
-                + "raza = ?, edad = ?, propietario = ? WHERE id = ?";
+                + "raza = ?, edad = ?, unidad_edad = ?, propietario = ? WHERE id = ?";
 
         try (Connection conexion = Conexion.conectar();
              PreparedStatement consulta = conexion.prepareStatement(sql)) {
@@ -89,8 +105,9 @@ public class MascotaDAO {
             consulta.setString(2, especie);
             consulta.setString(3, raza);
             consulta.setInt(4, edad);
-            consulta.setString(5, propietario);
-            consulta.setInt(6, id);
+            consulta.setString(5, unidadEdad);
+            consulta.setString(6, propietario);
+            consulta.setInt(7, id);
 
             return consulta.executeUpdate() > 0;
         }
@@ -116,6 +133,7 @@ public class MascotaDAO {
         mascota.put("especie", resultados.getString("especie"));
         mascota.put("raza", resultados.getString("raza"));
         mascota.put("edad", resultados.getInt("edad"));
+        mascota.put("unidadEdad", resultados.getString("unidad_edad"));
         mascota.put("propietario", resultados.getString("propietario"));
 
         return mascota;

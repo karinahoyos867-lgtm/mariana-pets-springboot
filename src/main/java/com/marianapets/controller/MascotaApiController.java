@@ -23,7 +23,10 @@ import java.util.Map;
  */
 @RestController
 @RequestMapping("/api/mascotas")
-@CrossOrigin(origins = "http://localhost:5173")
+@CrossOrigin(origins = {
+    "http://localhost:5173",
+    "https://mariana-pets-react-production.up.railway.app"
+})
 public class MascotaApiController {
 
     private final MascotaDAO mascotaDAO = new MascotaDAO();
@@ -61,7 +64,7 @@ public class MascotaApiController {
 
         boolean registrado = mascotaDAO.registrar(
                 mascota.nombre(), mascota.especie(), mascota.raza(),
-                mascota.edad(), mascota.propietario());
+                mascota.edad(), mascota.unidadEdad(), mascota.propietario());
 
         if (!registrado) {
             throw new ResponseStatusException(
@@ -92,7 +95,7 @@ public class MascotaApiController {
 
         boolean actualizado = mascotaDAO.actualizar(
                 id, mascota.nombre(), mascota.especie(), mascota.raza(),
-                mascota.edad(), mascota.propietario());
+                mascota.edad(), mascota.unidadEdad(), mascota.propietario());
 
         if (!actualizado) {
             throw new ResponseStatusException(
@@ -132,6 +135,11 @@ public class MascotaApiController {
         String especie = texto(datos, "especie");
         String raza = texto(datos, "raza");
         String propietario = texto(datos, "propietario");
+        String unidadEdad = texto(datos, "unidadEdad");
+        if (unidadEdad.isBlank()) {
+            unidadEdad = "años";
+        }
+        unidadEdad = unidadEdad.toLowerCase(java.util.Locale.ROOT);
         Object edadRecibida = datos.get("edad");
 
         if (nombre.isBlank() || especie.isBlank()
@@ -167,8 +175,14 @@ public class MascotaApiController {
                     "La edad no puede ser negativa.");
         }
 
+        if (!unidadEdad.equals("años") && !unidadEdad.equals("meses")) {
+            throw new ResponseStatusException(
+                    HttpStatus.BAD_REQUEST,
+                    "La unidad de edad debe ser meses o años.");
+        }
+
         return new DatosMascota(
-                nombre, especie, raza, edad, propietario);
+                nombre, especie, raza, edad, unidadEdad, propietario);
     }
 
     private String texto(Map<String, Object> datos, String campo) {
@@ -181,6 +195,7 @@ public class MascotaApiController {
             String especie,
             String raza,
             int edad,
+            String unidadEdad,
             String propietario) {
     }
 }
